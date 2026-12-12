@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Gem - Oman Treasures</title>
+    <!-- Bootstrap 5 CSS only -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light text-dark d-flex flex-column min-vh-100">
+
+    <!-- Responsive Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-warning text-nowrap" href="index.html">
+                <img src="images/logo.png" alt="Oman Treasures Logo" width="38" height="38" class="rounded-circle bg-white p-1">
+                <span>Oman Treasures</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-lg-1">
+                    <li class="nav-item"><a class="nav-link text-nowrap px-lg-2 small" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link text-nowrap px-lg-2 small" href="destinations.html">Destinations</a></li>
+                    <li class="nav-item"><a class="nav-link text-nowrap px-lg-2 small" href="gallery.html">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link text-nowrap px-lg-2 small" href="itineraries.html">Itineraries</a></li>
+                    <li class="nav-item"><a class="nav-link text-nowrap px-lg-2 small" href="forms.html">Forms</a></li>
+                    <li class="nav-item"><a class="nav-link text-nowrap px-lg-2 small active" href="add-gem.html">Add Gem</a></li>
+                    <li class="nav-item"><a class="nav-link text-nowrap px-lg-2 small" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link text-nowrap px-lg-2 small" href="contact.html">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link text-nowrap px-lg-2 small text-info fw-semibold" href="questionnaire.html">Questionnaire</a></li>
+                    <li class="nav-item"><a class="nav-link text-nowrap px-lg-2 small text-info fw-semibold" href="calculate.html">Calculator</a></li>
+                    <li class="nav-item"><a class="nav-link text-nowrap px-lg-2 small text-info fw-semibold" href="funpage.html">Fun Page</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container my-4 flex-grow-1">
+        <!-- Hero Section -->
+        <div class="p-4 mb-4 rounded-3 bg-white border shadow-sm text-center">
+            <h1 class="h2 fw-bold text-primary mb-2">Suggest a Hidden Omani Gem</h1>
+            <p class="text-secondary mb-0">
+                Know an unexplored spot or a scenic location in Oman? Share it with our team and community to be featured in our directory!
+            </p>
+        </div>
+
+        <!-- Form Section -->
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-primary text-white fw-semibold py-3">
+                        Submit Destination Details
+                    </div>
+                    <div class="card-body p-4">
+                        <div id="addGemErrorAlert" class="alert alert-danger d-none" role="alert"></div>
+
+                        <form id="addGemForm" action="process_add_gem.php" method="POST" enctype="multipart/form-data" class="row g-3" novalidate>
+                            <div class="col-12">
+                                <label for="gem_title" class="form-label fw-semibold">Gem / Landmark Name</label>
+                                <input type="text" class="form-control" id="gem_title" name="gem_title" placeholder="e.g. Ain Jarziz, Wadi Al Arbeieen">
+                                <div id="gemTitleFeedback" class="form-text text-muted">At least 3 characters (letters, numbers, spaces).</div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="governorate" class="form-label fw-semibold">Governorate Location</label>
+                                <select class="form-select" id="governorate" name="governorate">
+                                    <option value="" disabled selected>Select a Governorate</option>
+                                    <option value="Muscat">Muscat</option>
+                                    <option value="Dhofar">Dhofar</option>
+                                    <option value="Musandam">Musandam</option>
+                                    <option value="A'Dakhiliyah">A'Dakhiliyah</option>
+                                    <option value="North Al Batinah">North Al Batinah</option>
+                                    <option value="South Al Batinah">South Al Batinah</option>
+                                    <option value="North A'Sharqiyah">North A'Sharqiyah</option>
+                                    <option value="South A'Sharqiyah">South A'Sharqiyah</option>
+                                    <option value="A'Dhahirah">A'Dhahirah</option>
+                                    <option value="Al Buraimi">Al Buraimi</option>
+                                    <option value="Al Wusta">Al Wusta</option>
+                                </select>
+                                <div id="governorateFeedback" class="form-text text-muted">Choose one of Oman's 11 governorates.</div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="category" class="form-label fw-semibold">Category Type</label>
+                                <select class="form-select" id="category" name="category">
+                                    <option value="" disabled selected>Select a Category</option>
+                                    <option value="Mountain">Mountain &amp; Canyon</option>
+                                    <option value="Wadi">Wadi &amp; Waterfall</option>
+                                    <option value="Beach">Coastal &amp; Marine</option>
+                                    <option value="Heritage">Fort / Castle / Historic</option>
+                                    <option value="Desert">Desert Dunes</option>
+                                    <option value="Cave">Cave &amp; Geological</option>
+                                </select>
+                                <div id="categoryFeedback" class="form-text text-muted">Choose the closest landmark category.</div>
+                            </div>
+
+                            <div class="col-12">
+                                <label for="maps_link" class="form-label fw-semibold">Google Maps URL / Location Coordinates</label>
+                                <input type="text" class="form-control" id="maps_link" name="maps_link" placeholder="Paste Google Maps share link or coordinates here">
+                                <div id="mapsLinkFeedback" class="form-text text-muted">Optional: enter a valid http/https URL or coordinates.</div>
+                            </div>
+
+                            <div class="col-12">
+                                <label for="gem_desc" class="form-label fw-semibold">Detailed Description &amp; Tips</label>
+                                <textarea class="form-control" id="gem_desc" name="gem_desc" rows="5" placeholder="Describe what makes this spot special, best time to visit, road accessibility (4WD needed?)..."></textarea>
+                                <div id="gemDescFeedback" class="form-text text-muted">At least 10 characters describing the place and tips.</div>
+                            </div>
+
+                            <div class="col-12">
+                                <label for="gem_image" class="form-label fw-semibold">Upload Landmark Photo (Optional)</label>
+                                <input type="file" class="form-control" id="gem_image" name="gem_image" accept="image/*">
+                            </div>
+
+                            <div class="col-12 pt-2">
+                                <button type="submit" class="btn btn-success fw-semibold w-100 py-2">Submit Gem Proposal</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white mt-auto py-3 text-center">
+        <div class="container">
+            <p class="mb-0 small text-light">&copy; 2026 Oman Treasures - BAM-Web Crafters. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JavaScript Form Validation Function for Add Gem Form -->
+    <script>
+        function setGemFieldState(inputEl, feedbackEl, isValid, message) {
+            inputEl.classList.remove("is-valid", "is-invalid");
+            inputEl.classList.add(isValid ? "is-valid" : "is-invalid");
+            feedbackEl.textContent = message;
+            feedbackEl.className = isValid ? "form-text text-success fw-semibold" : "form-text text-danger fw-semibold";
+        }
+
+        function validateAddGemForm() {
+            const titleEl = document.getElementById("gem_title");
+            const titleFb = document.getElementById("gemTitleFeedback");
+            const titleVal = titleEl.value.trim();
+            const titlePattern = /^[A-Za-z0-9\u0600-\u06FF\s'&-]{3,120}$/;
+
+            const govEl = document.getElementById("governorate");
+            const govFb = document.getElementById("governorateFeedback");
+
+            const catEl = document.getElementById("category");
+            const catFb = document.getElementById("categoryFeedback");
+
+            const mapsEl = document.getElementById("maps_link");
+            const mapsFb = document.getElementById("mapsLinkFeedback");
+            const mapsVal = mapsEl.value.trim();
+
+            const descEl = document.getElementById("gem_desc");
+            const descFb = document.getElementById("gemDescFeedback");
+            const descVal = descEl.value.trim();
+
+            let valid = true;
+
+            if (!titlePattern.test(titleVal)) {
+                setGemFieldState(titleEl, titleFb, false, "Gem name must be at least 3 characters.");
+                valid = false;
+            } else {
+                setGemFieldState(titleEl, titleFb, true, "Valid gem name.");
+            }
+
+            if (!govEl.value) {
+                setGemFieldState(govEl, govFb, false, "Please select a governorate.");
+                valid = false;
+            } else {
+                setGemFieldState(govEl, govFb, true, "Governorate selected.");
+            }
+
+            if (!catEl.value) {
+                setGemFieldState(catEl, catFb, false, "Please select a category.");
+                valid = false;
+            } else {
+                setGemFieldState(catEl, catFb, true, "Category selected.");
+            }
+
+            if (mapsVal !== "" && !/^https?:\/\/.+/i.test(mapsVal) && mapsVal.length < 5) {
+                setGemFieldState(mapsEl, mapsFb, false, "Enter a valid URL starting with http:// or https://, or coordinates.");
+                valid = false;
+            } else {
+                setGemFieldState(mapsEl, mapsFb, true, mapsVal === "" ? "Optional field left blank." : "Location link/coordinates look valid.");
+            }
+
+            if (descVal.length < 10) {
+                setGemFieldState(descEl, descFb, false, "Description must be at least 10 characters.");
+                valid = false;
+            } else {
+                setGemFieldState(descEl, descFb, true, "Description looks good.");
+            }
+
+            return valid;
+        }
+
+        const addGemForm = document.getElementById("addGemForm");
+        addGemForm.addEventListener("submit", function (event) {
+            const alertBox = document.getElementById("addGemErrorAlert");
+            if (!validateAddGemForm()) {
+                event.preventDefault();
+                alertBox.classList.remove("d-none");
+                alertBox.textContent = "Please fix the highlighted errors before submitting your gem proposal.";
+            } else {
+                alertBox.classList.add("d-none");
+            }
+        });
+    </script>
+</body>
+</html>
